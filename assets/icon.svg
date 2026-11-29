@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Chiron as a constellation: the human half is one hand-drawn line,
+       the horse half is a node graph, the arrowhead is a diff bracket. -->
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#1d2d50"/>
+      <stop offset="1" stop-color="#0a1120"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+
+  <g fill="#8fa3c7" opacity="0.4">
+    <circle cx="150" cy="180" r="4"/><circle cx="300" cy="120" r="3"/><circle cx="455" cy="200" r="3"/>
+    <circle cx="880" cy="640" r="4"/><circle cx="820" cy="820" r="3"/><circle cx="170" cy="880" r="3"/>
+    <circle cx="560" cy="905" r="3"/><circle cx="905" cy="470" r="3"/><circle cx="110" cy="460" r="3"/>
+  </g>
+
+  <g transform="translate(512 520) scale(0.92) translate(-520 -470)">
+    <!-- horse half: the machine -->
+    <g stroke="#5fd4e8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <polyline points="235,480 180,545 160,640"/>
+      <polyline points="235,480 405,470 572,462"/>
+      <polyline points="265,600 440,618 588,592"/>
+      <line x1="235" y1="480" x2="265" y2="600"/>
+      <line x1="405" y1="470" x2="265" y2="600"/>
+      <line x1="405" y1="470" x2="440" y2="618"/>
+      <line x1="572" y1="462" x2="440" y2="618"/>
+      <line x1="572" y1="462" x2="588" y2="592"/>
+      <polyline points="265,600 240,700 268,800"/>
+      <polyline points="330,610 352,705 322,800"/>
+      <polyline points="588,592 612,690 600,800"/>
+      <polyline points="515,612 540,700 505,795"/>
+    </g>
+    <g fill="#eafcff" filter="url(#glow)">
+      <circle cx="235" cy="480" r="17"/><circle cx="405" cy="470" r="17"/><circle cx="572" cy="462" r="19"/>
+      <circle cx="265" cy="600" r="17"/><circle cx="440" cy="618" r="17"/><circle cx="588" cy="592" r="17"/>
+      <circle cx="330" cy="610" r="12"/><circle cx="515" cy="612" r="12"/>
+      <circle cx="180" cy="545" r="11"/><circle cx="160" cy="640" r="14"/>
+      <circle cx="240" cy="700" r="12"/><circle cx="268" cy="800" r="15"/>
+      <circle cx="352" cy="705" r="12"/><circle cx="322" cy="800" r="15"/>
+      <circle cx="612" cy="690" r="12"/><circle cx="600" cy="800" r="15"/>
+      <circle cx="540" cy="700" r="12"/><circle cx="505" cy="795" r="15"/>
+    </g>
+
+    <!-- human half: one line -->
+    <g stroke="#f4c56a" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- torso, from the withers up to the shoulders, then the neck -->
+      <path d="M572,462 C586,420 596,370 600,326 L603,270"/>
+      <!-- shoulders -->
+      <path d="M570,330 L632,322"/>
+      <!-- head -->
+      <circle cx="606" cy="214" r="38"/>
+      <!-- bow arm to the grip -->
+      <path d="M632,322 L712,314 L786,306"/>
+      <!-- draw arm: elbow back, hand at the jaw -->
+      <path d="M570,330 L520,262 L646,280"/>
+    </g>
+
+    <!-- bow and string -->
+    <path d="M772,140 Q912,292 772,444" stroke="#f4c56a" stroke-width="19" stroke-linecap="round" fill="none"/>
+    <path d="M772,140 L646,280 L772,444" stroke="#f4c56a" stroke-width="5" fill="none" opacity="0.75"/>
+
+    <!-- arrow -->
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <line x1="628" y1="280" x2="905" y2="288" stroke="#ffffff" stroke-width="10"/>
+      <path d="M874,250 L918,288 L872,326" stroke="#ffffff" stroke-width="17"/>
+      <path d="M668,281 L648,264 M668,281 L648,298 M688,282 L668,265 M688,282 L668,299" stroke="#5fd4e8" stroke-width="7"/>
+    </g>
+  </g>
+</svg>

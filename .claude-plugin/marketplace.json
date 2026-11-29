@@ -1,0 +1,15 @@
+{
+  "name": "chiron",
+  "description": "Chiron: review and implement changes while keeping the engineer's mental model explicit, revisable and tied to executable evidence.",
+  "owner": {
+    "name": "devanomaly"
+  },
+  "plugins": [
+    {
+      "name": "chiron",
+      "source": "./plugins/chiron",
+      "description": "Review and implement changes with the human's mental model as a first-class deliverable: today's behavior proven before anything changes, each round leading with what corrected the model, disputes brought to the human with both sides' evidence, and typed decisions recorded with what depends on them. Lenses come from the change's concrete hazards, each with an adversarial skeptic, and each agent's model and effort shown to the human for approval before it runs; every factual claim carries an executable proof (a claims verifier that runs each claim in disposable git worktrees, Omama-aware).",
+      "category": "development"
+    }
+  ]
+}

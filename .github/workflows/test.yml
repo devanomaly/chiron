@@ -1,0 +1,45 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verifier test
+        run: bash plugins/chiron/scripts/tests/run-tests.sh
+      - name: Demo claims match
+        run: bash examples/demo/run.sh
+      - name: SKILL.md frontmatter is valid YAML
+        run: |
+          pip install --quiet pyyaml
+          python3 - <<'PY'
+          import glob, sys, yaml
+          files = sorted(glob.glob("plugins/*/skills/*/SKILL.md"))
+          if not files:
+              sys.exit("no SKILL.md found")
+          bad = 0
+          for path in files:
+              text = open(path, encoding="utf-8").read()
+              if not text.startswith("---\n"):
+                  print(f"{path}: no frontmatter"); bad = 1; continue
+              try:
+                  meta = yaml.safe_load(text.split("---\n", 2)[1])
+                  missing = [k for k in ("name", "description") if not (isinstance(meta, dict) and meta.get(k))]
+                  if missing:
+                      print(f"{path}: missing {missing}"); bad = 1
+                  else:
+                      print(f"{path}: ok ({meta['name']})")
+              except yaml.YAMLError as e:
+                  print(f"{path}: invalid YAML: {e}"); bad = 1
+          sys.exit(bad)
+          PY

@@ -1,0 +1,309 @@
+<title>Chiron REPO#N</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; "waiting on you" first, then the static model, then live records. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #1b2330; --muted: #5d6878; --line: #dde2ea;
+  --accent: #2f5d8a; --accent-soft: #e4edf6;
+  --ok: #2e7d4f; --warn: #a86400; --bad: #b3261e; --idle: #6b7380;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151b; --surface: #181e26; --ink: #e3e8ef; --muted: #98a3b3; --line: #2a3340;
+  --accent: #7fb0e0; --accent-soft: #1d2b3a;
+  --ok: #6cc290; --warn: #e3a54a; --bad: #f08a80; --idle: #8a93a0; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #11151b; --surface: #181e26; --ink: #e3e8ef; --muted: #98a3b3; --line: #2a3340;
+  --accent: #7fb0e0; --accent-soft: #1d2b3a;
+  --ok: #6cc290; --warn: #e3a54a; --bad: #f08a80; --idle: #8a93a0; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.page { max-width: 880px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+header { display: grid; gap: 8px; }
+h1 { font-size: 1.6rem; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+h3 { font-size: 1rem; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font-family: var(--font-mono); font-size: .75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
+.chip.accent { color: var(--accent); border-color: var(--accent); }
+.chip.ok { color: var(--ok); border-color: var(--ok); }
+.chip.warn { color: var(--warn); border-color: var(--warn); }
+.chip.bad { color: var(--bad); border-color: var(--bad); }
+section { display: grid; gap: 10px; min-width: 0; }
+.list { display: grid; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.card.pause { border-left: 4px solid var(--warn); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
+.label { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.mono { font-family: var(--font-mono); font-size: .82rem; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; }
+.prose { display: grid; gap: 10px; }
+.prose ul { margin: 0; padding-left: 20px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; }
+details summary { cursor: pointer; color: var(--accent); }
+form { display: grid; gap: 8px; }
+.choice { display: flex; gap: 16px; flex-wrap: wrap; }
+textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; min-height: 72px; resize: vertical; }
+button { font: inherit; font-weight: 700; color: var(--surface); background: var(--accent); border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; justify-self: start; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.notice { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; }
+pre.mermaid { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="label">Chiron</div>
+    <h1 id="run-title">REPO#N</h1>
+    <div class="meta" id="run-meta"><span class="chip">loading…</span></div>
+  </header>
+
+  <p class="notice" id="db-notice" hidden>The live records could not load in this view. The descriptions below are still current.</p>
+
+  <section aria-labelledby="h-waiting">
+    <h2 id="h-waiting">Waiting on you</h2>
+    <div class="list" id="pauses"><p class="empty">Nothing is waiting on you.</p></div>
+  </section>
+
+  <section aria-labelledby="h-start">
+    <h2 id="h-start">Before: how it works and what changes</h2>
+    <div class="card prose">
+      <!-- CHIRON:START — replace with the start description: today's mechanism, what changes and why, the generated map. Claims cite their ids (A1, A2...). Optional <pre class="mermaid"> diagram. -->
+      <p class="empty">The start description appears here after the brief.</p>
+      <!-- /CHIRON:START -->
+    </div>
+  </section>
+
+  <section aria-labelledby="h-lenses">
+    <h2 id="h-lenses">Lenses</h2>
+    <div class="list" id="lenses"><p class="empty">Lenses appear once you confirm the proposal.</p></div>
+  </section>
+
+  <section aria-labelledby="h-findings">
+    <h2 id="h-findings">Findings</h2>
+    <div class="list" id="findings"><p class="empty">No findings yet.</p></div>
+  </section>
+
+  <section aria-labelledby="h-decisions">
+    <h2 id="h-decisions">Decisions</h2>
+    <div class="list" id="decisions"><p class="empty">No decisions recorded yet.</p></div>
+  </section>
+
+  <section aria-labelledby="h-claims">
+    <h2 id="h-claims">Claims and proofs</h2>
+    <p class="muted">Every claim has a command you can run. Pick two and run them yourself.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Id</th><th>Claim</th><th>Type</th><th>Status</th><th>Command</th></tr></thead>
+      <tbody id="claims"><tr><td colspan="5" class="empty">No claims yet.</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-children" id="children-section" hidden>
+    <h2 id="h-children">Child sessions</h2>
+    <div class="list" id="children"></div>
+  </section>
+
+  <section aria-labelledby="h-end">
+    <h2 id="h-end">After: how it works now</h2>
+    <div class="card prose">
+      <!-- CHIRON:END — replace with the end description: behavior now, decided and rejected with reasons, residual risks with how to observe them, the verifier verdict and diff hash. Optional <pre class="mermaid"> diagram. -->
+      <p class="empty">The end description appears here when the run closes.</p>
+      <!-- /CHIRON:END -->
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+  const chip = (text, tone) => el('span', 'chip' + (tone ? ' ' + tone : ''), text);
+  const TONE = {
+    open: 'warn', disputed: 'warn', confirmed: 'bad', refuted: 'ok', fixed: 'ok', rejected: '',
+    MATCH: 'ok', DIVERGES: 'bad', 'AGENT-DIVERGES': 'bad', VACUOUS: 'bad', ERROR: 'bad', 'NOT-EXECUTABLE': '', 'NOT-RUN': 'warn',
+    running: 'accent', ready: 'ok', 'stopped-with-question': 'warn', 'awaiting-human': 'warn', done: 'ok',
+    blocking: 'bad', minor: '', decision: 'accent', opinion: '',
+  };
+  const list = (items) => { const ul = el('ul'); (items || []).forEach((t) => ul.appendChild(el('li', null, t))); return ul; };
+  const fill = (node, nodes, emptyText) => { node.replaceChildren(...(nodes.length ? nodes : [el('p', 'empty', emptyText)])); };
+
+  let db = null, me = null;
+
+  function renderRun(snap) {
+    const d = snap.exists ? snap.data() : null;
+    if (!d) return;
+    if (d.title) $('run-title').textContent = d.title;
+    const meta = [chip(d.mode || 'run', 'accent'), chip('size: ' + (d.size || '?')), chip('phase: ' + (d.phase || '?')), chip('round ' + (d.round || 0))];
+    if (d.status) meta.push(chip(d.status, TONE[d.status]));
+    if (d.target) meta.push(el('span', 'mono muted', d.target));
+    $('run-meta').replaceChildren(...meta);
+  }
+
+  function pauseCard(doc) {
+    const p = doc.data();
+    const card = el('article', 'card pause');
+    const head = el('div', 'row');
+    head.append(el('h3', null, p.question || 'Decision needed'), chip(p.kind === 'discovered' ? 'discovered: ' + (p.trigger || '') : 'planned', 'warn'));
+    card.append(head);
+    if (p.believe) { card.append(el('div', 'label', 'What we believe now'), el('p', null, p.believe)); }
+    if (p.changed) { card.append(el('div', 'label', 'What changed since the last stop'), el('p', null, p.changed)); }
+    if (p.options && p.options.length) {
+      card.append(el('div', 'label', 'Options'));
+      card.append(list(p.options.map((o) => (o.label || o) + (o.cost ? ' — cost: ' + o.cost : ''))));
+    }
+    if (p.recommendation) { card.append(el('div', 'label', 'Recommendation'), el('p', null, p.recommendation)); }
+    if (p.default) { card.append(el('div', 'label', 'If you do not decide'), el('p', 'muted', p.default)); }
+    if (p.status === 'answered') {
+      card.append(el('p', 'muted', 'Answered (' + (p.answer && p.answer.type) + '). The coordinator applies it at its next check.'));
+      return card;
+    }
+    if (!db) return card;
+    const form = el('form');
+    const choice = el('div', 'choice');
+    ['decision', 'opinion'].forEach((t, i) => {
+      const id = 'ans-' + doc.id + '-' + t;
+      const input = el('input'); input.type = 'radio'; input.name = 'type-' + doc.id; input.value = t; input.id = id; if (i === 0) input.checked = true;
+      const label = el('label', null, t === 'decision' ? ' Decision (binding)' : ' Opinion (can be contested with evidence)'); label.htmlFor = id;
+      const wrap = el('span'); wrap.append(input, label); choice.append(wrap);
+    });
+    const text = el('textarea'); text.id = 'ans-text-' + doc.id; text.placeholder = 'Your answer';
+    const btn = el('button', null, 'Send answer'); btn.type = 'submit';
+    const status = el('p', 'muted');
+    form.append(choice, text, btn, status);
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const value = text.value.trim();
+      if (!value) { status.textContent = 'Write an answer first.'; return; }
+      const type = form.querySelector('input[name="type-' + doc.id + '"]:checked').value;
+      btn.disabled = true; status.textContent = 'Sending…';
+      try {
+        await db.doc('pauses/' + doc.id).update({ status: 'answered', answer: { type, text: value, by: me || 'viewer' } });
+        status.textContent = 'Sent.';
+      } catch (e) {
+        btn.disabled = false;
+        status.textContent = e && e.code === 'invalid_argument' ? 'You can read this hub but not answer here. Answer in the conversation instead.' : 'Not sent. Try again in a moment.';
+      }
+    });
+    card.append(form);
+    return card;
+  }
+
+  function renderPauses(snap) {
+    const open = snap.docs.filter((d) => d.data().status !== 'applied');
+    fill($('pauses'), open.map(pauseCard), 'Nothing is waiting on you.');
+  }
+
+  function renderLenses(snap) {
+    fill($('lenses'), snap.docs.map((doc) => {
+      const l = doc.data();
+      const s = l.stats || {};
+      const card = el('article', 'card');
+      const head = el('div', 'row');
+      head.append(el('h3', null, doc.id), chip(l.status || 'active', l.status === 'dropped' ? '' : 'accent'));
+      card.append(head);
+      if (l.why) card.append(el('p', 'muted', l.why));
+      if (l.question) card.append(el('p', null, l.question));
+      if (l.hazards && l.hazards.length) { card.append(el('div', 'label', 'Hazards'), list(l.hazards)); }
+      if (l.run) card.append(el('div', 'mono muted', `lens ${l.run.tier || '?'}/${l.run.effort || '?'}` + (l.skeptic_run ? ` · skeptic ${l.skeptic_run.tier || '?'}/${l.skeptic_run.effort || '?'}` : '')));
+      card.append(el('div', 'mono muted', `raised ${s.raised || 0} · confirmed ${s.confirmed || 0} · refuted ${s.refuted || 0} · accepted ${s.accepted || 0} · rejected ${s.rejected || 0}`));
+      return card;
+    }), 'Lenses appear once you confirm the proposal.');
+  }
+
+  function renderFindings(snap) {
+    const order = { open: 0, disputed: 1, confirmed: 2, fixed: 3, rejected: 4, refuted: 5 };
+    const docs = snap.docs.slice().sort((a, b) => (order[a.data().status] ?? 9) - (order[b.data().status] ?? 9));
+    const live = docs.filter((d) => !['refuted', 'fixed', 'rejected'].includes(d.data().status));
+    const settled = docs.filter((d) => ['refuted', 'fixed', 'rejected'].includes(d.data().status));
+    const card = (doc) => {
+      const f = doc.data();
+      const c = el('article', 'card');
+      const head = el('div', 'row');
+      const tags = el('span', 'meta');
+      tags.append(chip(f.lens || '?'), chip(f.severity || '?', TONE[f.severity]), chip(f.status || 'open', TONE[f.status]));
+      head.append(el('h3', null, f.summary || doc.id), tags);
+      c.append(head);
+      if (f.file) c.append(el('div', 'mono muted', f.file + (f.line ? ':' + f.line : '')));
+      if (f.scenario) { c.append(el('div', 'label', 'Scenario'), el('p', null, f.scenario)); }
+      if (f.evidence) { c.append(el('div', 'label', 'Evidence'), el('p', 'mono', f.evidence)); }
+      if (f.counter) { c.append(el('div', 'label', 'Skeptic'), el('p', null, f.counter)); }
+      if (f.reason) { c.append(el('div', 'label', 'Outcome'), el('p', null, f.reason)); }
+      return c;
+    };
+    const nodes = live.map(card);
+    if (settled.length) {
+      const det = el('details');
+      det.append(el('summary', null, `${settled.length} settled (refuted, fixed or rejected)`));
+      const inner = el('div', 'list'); settled.forEach((d) => inner.append(card(d))); det.append(inner);
+      nodes.push(det);
+    }
+    fill($('findings'), nodes, 'No findings yet.');
+  }
+
+  function renderDecisions(snap) {
+    fill($('decisions'), snap.docs.map((doc) => {
+      const d = doc.data();
+      const c = el('article', 'card');
+      const head = el('div', 'row');
+      head.append(el('h3', null, d.text || doc.id), chip(d.type || 'decision', TONE[d.type]));
+      c.append(head);
+      if (d.source) c.append(el('div', 'mono muted', 'source: ' + d.source));
+      if (d.stale && d.stale.length) c.append(el('p', null, 'Stale after this decision, to review: ' + d.stale.join(', ')));
+      return c;
+    }), 'No decisions recorded yet.');
+  }
+
+  function renderClaims(snap) {
+    const rows = snap.docs.map((doc) => {
+      const a = doc.data();
+      const tr = el('tr');
+      const st = el('td'); st.append(chip(a.status || 'not run', TONE[a.status]));
+      tr.append(el('td', 'mono', doc.id), el('td', null, a.text || ''), el('td', 'mono', a.type || ''), st,
+        el('td', 'mono', a.command || a.source || a.how_to_observe || (a.paths || []).join(', ')));
+      return tr;
+    });
+    if (!rows.length) { const tr = el('tr'); const td = el('td', 'empty', 'No claims yet.'); td.colSpan = 5; tr.append(td); rows.push(tr); }
+    $('claims').replaceChildren(...rows);
+  }
+
+  function renderChildren(snap) {
+    $('children-section').hidden = snap.empty;
+    fill($('children'), snap.docs.map((doc) => {
+      const k = doc.data();
+      const c = el('article', 'card');
+      const head = el('div', 'row');
+      head.append(el('h3', null, (k.role || 'child') + ': ' + (k.task || doc.id)), chip(k.status || '?', TONE[k.status]));
+      c.append(head);
+      if (k.summary) c.append(el('p', null, k.summary));
+      if (k.session) c.append(el('div', 'mono muted', k.session));
+      return c;
+    }), '');
+  }
+
+  async function start() {
+    if (!window.claude || !window.claude.use) { $('db-notice').hidden = false; return; }
+    db = await window.claude.use('db');
+    if (!db) { $('db-notice').hidden = false; return; }
+    const user = await window.claude.use('user');
+    if (user) { try { me = await user.id(); } catch (e) { me = null; } }
+    const onErr = () => { $('db-notice').hidden = false; };
+    db.doc('run/state').onSnapshot(renderRun, onErr);
+    db.collection('pauses').onSnapshot(renderPauses, onErr);
+    db.collection('lenses').onSnapshot(renderLenses, onErr);
+    db.collection('findings').onSnapshot(renderFindings, onErr);
+    db.collection('decisions').onSnapshot(renderDecisions, onErr);
+    db.collection('claims').onSnapshot(renderClaims, onErr);
+    db.collection('children').onSnapshot(renderChildren, onErr);
+  }
+  start();
+})();
+</script>
