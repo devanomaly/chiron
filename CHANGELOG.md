@@ -22,13 +22,16 @@
   a subagent-model environment variable) can put ahead of the session's model,
   so "inherited from this session" could launch a weaker agent than the one
   approved, with no flag. The coordinator now names the approved model in every
-  `agent()` and `create_session` call, omits it only when the runner's default
-  is checked against its documented precedence, and flags "default
-  unconfirmed" when it cannot.
+  `agent()` and `create_session` call and omits it only when the runner's
+  default is checked against its documented precedence. A named model is
+  checked too: a model allowlist can run the agent on a substitute, and a forced
+  subagent-model setting overrides every choice. The proposal and the question
+  show the effective model, and flag "model unconfirmed" when it differs from
+  the approved one or cannot be determined.
 - **The proposal and the model-and-effort question show the list** in
   capability order, with the source of the order, and flag any judgment agent
   below the strongest available and any skeptic on a less capable model than
-  the lens it challenges, and any agent whose runner default is unconfirmed,
+  the lens it challenges, and any agent whose effective model is unconfirmed,
   whether the choice comes from the proposal, a preset or an edit. The presets are unchanged; "as proposed" now means the resolved
   tiers. The workflow templates, the hub's child-session paragraph, both
   skills' proposal steps and both READMEs follow. Prescribed, not enforced.
