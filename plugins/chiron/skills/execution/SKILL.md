@@ -49,9 +49,9 @@ Present, in this order, and wait:
 4. **Design angles** (usually two: minimal-diff and risk-first, the risk named after this ticket's biggest hazard).
 5. **Review lenses**, each with its charter. Say which catalog lenses you left out and why.
 6. Facts established, decisions taken, scope and out of scope, as they will go into the brief.
-7. Agent estimate, with the model tier and effort of each lens, skeptic, design angle, judge and fixer (principles section 13; the human's edit wins), whether a hub will be created (or why not, from the preflight), where the design pause falls, and, in a repository with Omama, whether this ticket gets a card (default yes; the human decides, see `proofs.md`).
+7. Agent estimate, with the model tier and effort of each lens, skeptic, design angle, judge and fixer, resolved against the models the harness offers in this run and shown with that list in capability order (principles section 13; never assume the session's model is the strongest; the human's edit wins), whether a hub will be created (or why not, from the preflight), where the design pause falls, and, in a repository with Omama, whether this ticket gets a card (default yes; the human decides, see `proofs.md`).
 
-Once the human confirms, ask the model-and-effort question (principles section 13): each agent's resolved model and effort, the count, the presets. Do not start any agent before both answers.
+Once the human confirms, ask the model-and-effort question (principles section 13): the available models in order, each agent's resolved model and effort, the count, the flags (below available; skeptic below its lens), the presets. Do not start any agent before both answers.
 
 ## 4. Hub (medium and heavy, when available)
 

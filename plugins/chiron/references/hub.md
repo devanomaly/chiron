@@ -56,7 +56,7 @@ Only heavy runs spawn children, and only for:
 - **heavy lenses**: a lens that needs its own environment (database, cluster, long repro) or more than ~30 minutes;
 - **discussion children**: a single key point that needs its own investigation (a probe, a repro, a long read), or two points that must move in parallel. **The coordinator proposes; the human approves.** By default a key point is discussed in the coordinator through the consolidation.
 
-Create a child with `create_session` (claude-code-remote MCP), passing its `model` and `effort` from the tier and effort the human confirmed for it ([principles.md](principles.md) section 13). Leave `model` out when the tier is the session's own model; `effort` then applies to the inherited one. Its first message has three parts, in this order:
+Create a child with `create_session` (claude-code-remote MCP), passing its `model` and `effort` from the tier and effort the human confirmed for it ([principles.md](principles.md) section 13). The tier is resolved against the models `create_session` accepts, not assumed to be the coordinator's own (section 13). Leave `model` out only when the resolved model is the session's; `effort` then applies to the inherited one. Its first message has three parts, in this order:
 
 ```text
 Authorization: I authorize this session to read <repo>, to write to the hub

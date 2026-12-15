@@ -52,9 +52,9 @@ Present, in this order, and wait:
 2. **Size** and why. For medium, which criterion of principles section 4 puts the human in the rounds, or "start and end only".
 3. **Lenses**, each with its charter (why, question, hazards, out, evidence). Say which catalog lenses you left out and why; say what the baseline already covers.
 4. Facts established and decisions taken, as they will go into the brief.
-5. Agent estimate, with the model tier and effort of each lens and each skeptic (principles section 13), and whether a hub will be created (or why not, from the preflight).
+5. Agent estimate, with the model tier and effort of each lens and each skeptic, resolved against the models the harness offers in this run and shown with that list in capability order (principles section 13; never assume the session's model is the strongest), and whether a hub will be created (or why not, from the preflight).
 
-The human edits, confirms, or rejects. Apply edits literally; ask when an edit is ambiguous. Then ask the model-and-effort question (principles section 13): each agent's resolved model and effort, the count, the presets. Do not start any agent before both answers.
+The human edits, confirms, or rejects. Apply edits literally; ask when an edit is ambiguous. Then ask the model-and-effort question (principles section 13): the available models in order, each agent's resolved model and effort, the count, the flags (below available; skeptic below its lens), the presets. Do not start any agent before both answers.
 
 ## 4. Hub (medium and heavy, when available)
 

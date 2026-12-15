@@ -6,7 +6,7 @@ Write each script once per run to the scratchpad, launch it with `Workflow({scri
 
 Every agent prompt starts with `args.brief` (which carries the cage). Agents inherit the repo's `CLAUDE.md`; do not paste it.
 
-Every agent runs on the tier and effort the human confirmed in the proposal ([principles.md](principles.md) section 13). Each one travels in `args` as a `run` object, `{ model, effort }`, and reaches the `agent()` call through `opts(run)`. `agent()` takes both: `model` (a model the runner accepts) and `effort` (`low`, `medium`, `high`, `xhigh` or `max`). The coordinator fills `model` from the tier when it builds `args`, and leaves it out when the tier is the session's own model, so the agent inherits it. `args` live in the session, not in the repo or the hub; the hub records the tier.
+Every agent runs on the tier and effort the human confirmed in the proposal ([principles.md](principles.md) section 13). Each one travels in `args` as a `run` object, `{ model, effort }`, and reaches the `agent()` call through `opts(run)`. `agent()` takes both: `model` (a model the runner accepts) and `effort` (`low`, `medium`, `high`, `xhigh` or `max`). The coordinator fills `model` from the tier as resolved against the models `agent()` accepts in this run (section 13 lists where to look and what to do when the ordering is unknown), and leaves it out only when the resolved model is the session's, so the agent inherits it. Never leave it out because the tier is "strongest": the session's model is not the strongest by default. `args` live in the session, not in the repo or the hub; the hub records the tier.
 
 ## Shared schemas
 
@@ -50,7 +50,8 @@ const VERDICTS = {
   },
   required: ['verdicts', 'needs_human'],
 }
-// run = { model, effort }; a missing field inherits the session's
+// run = { model, effort }; a missing field inherits the session's.
+// Omit model only when the resolved tier is the session's model (principles section 13).
 const opts = (run) => ({ ...(run?.model && { model: run.model }), ...(run?.effort && { effort: run.effort }) })
 ```
 

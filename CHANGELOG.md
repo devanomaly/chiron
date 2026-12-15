@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.1 (unreleased)
+
+### Skills
+
+- **The session's model is no longer assumed to be the strongest**
+  (`references/principles.md` section 13). The old text said "the strongest
+  tier is usually the session's own model; then the agent inherits it", so a
+  coordinator resolved "strongest" from an assumption. In a real review run,
+  judgment agents labelled "strongest" ran on the session's model while a more
+  capable one was available, and the gap showed only when the human asked.
+  Now, before the proposal, the coordinator lists the models each runner
+  accepts (the `Agent` tool's `model` values, a Workflow `agent()`'s `model`
+  option, `create_session`'s `model`, the system prompt's environment section),
+  orders them from what the harness or official docs state in the run, not
+  from training memory, and resolves both tiers against that list. When it
+  cannot tell the list or the order, it asks the human instead of falling
+  back on the session's model. An agent inherits the session's model only when
+  the resolved model is the session's.
+- **The proposal and the model-and-effort question show the list** in
+  capability order, with the source of the order, and flag any judgment agent
+  below the strongest available and any skeptic on a less capable model than
+  the lens it challenges, whether the choice comes from the proposal, a preset
+  or an edit. The presets are unchanged; "as proposed" now means the resolved
+  tiers. The workflow templates, the hub's child-session paragraph, both
+  skills' proposal steps and both READMEs follow. Prescribed, not enforced.
+
 ## 0.3.0 (2026-11-29, first public release)
 
 ### Skills
