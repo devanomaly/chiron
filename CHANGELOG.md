@@ -16,13 +16,20 @@
   orders them from what the harness or official docs state in the run, not
   from training memory, and resolves both tiers against that list. When it
   cannot tell the list or the order, it asks the human instead of falling
-  back on the session's model. An agent inherits the session's model only when
-  the resolved model is the session's.
+  back on the session's model.
+- **The call names the approved model.** An agent launched without `model`
+  runs on the runner's effective default, which a setting or override (such as
+  a subagent-model environment variable) can put ahead of the session's model,
+  so "inherited from this session" could launch a weaker agent than the one
+  approved, with no flag. The coordinator now names the approved model in every
+  `agent()` and `create_session` call, omits it only when the runner's default
+  is checked against its documented precedence, and flags "default
+  unconfirmed" when it cannot.
 - **The proposal and the model-and-effort question show the list** in
   capability order, with the source of the order, and flag any judgment agent
   below the strongest available and any skeptic on a less capable model than
-  the lens it challenges, whether the choice comes from the proposal, a preset
-  or an edit. The presets are unchanged; "as proposed" now means the resolved
+  the lens it challenges, and any agent whose runner default is unconfirmed,
+  whether the choice comes from the proposal, a preset or an edit. The presets are unchanged; "as proposed" now means the resolved
   tiers. The workflow templates, the hub's child-session paragraph, both
   skills' proposal steps and both READMEs follow. Prescribed, not enforced.
 

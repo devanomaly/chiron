@@ -51,7 +51,7 @@ Present, in this order, and wait:
 6. Facts established, decisions taken, scope and out of scope, as they will go into the brief.
 7. Agent estimate, with the model tier and effort of each lens, skeptic, design angle, judge and fixer, resolved against the models the harness offers in this run and shown with that list in capability order (principles section 13; never assume the session's model is the strongest; the human's edit wins), whether a hub will be created (or why not, from the preflight), where the design pause falls, and, in a repository with Omama, whether this ticket gets a card (default yes; the human decides, see `proofs.md`).
 
-Once the human confirms, ask the model-and-effort question (principles section 13): the available models in order, each agent's resolved model and effort, the count, the flags (below available; skeptic below its lens), the presets. Do not start any agent before both answers.
+Once the human confirms, ask the model-and-effort question (principles section 13): the available models in order, each agent's resolved model and effort, the count, the flags (below available; skeptic below its lens; default unconfirmed), the presets. Do not start any agent before both answers.
 
 ## 4. Hub (medium and heavy, when available)
 
