@@ -189,17 +189,28 @@ The coordinator picks, per agent, a **tier** and an **effort**:
 | Judgment | an adversarial lens, a skeptic, a judge, a design | strongest | `high` |
 | Mechanical | running a suite, applying a mutation, a grep inventory, a doc cross-reference map | lighter | `low` |
 
-The tier is a class, not a name. The coordinator maps it to a model the runner accepts when it launches the agent. The strongest tier is usually the session's own model; then the agent inherits it and the call names none. Files, the hub and GitHub record the tier, never a model name (section 9).
+The tier is a class, not a name. Files, the hub and GitHub record the tier, never a model name (section 9).
 
 A lens is judged by its task, not its class. A lens whose evidence is a cross-reference map is mechanical; its skeptic, which must try to refute it, is still judgment.
 
-**The proposal shows the choice** per lens and per skeptic, next to the agent estimate, and for execution also per design angle, judge and fixer.
+**Never assume the session's model is the strongest.** A session runs on whatever model it was started with; the harness may offer a more capable one. Before the proposal, the coordinator resolves both tiers against what this run can actually launch:
 
-**Then the human confirms it, as its own question**, before any agent starts. A tier label hides the cost: "strongest" is often the session's own model, so every judgment agent inherits it without anyone seeing that. The question shows:
+1. **List the available models, per runner**, from what the harness exposes now, not from memory: the `model` parameter of the `Agent` tool (its allowed values), the `model` option of a Workflow `agent()` as the workflow docs available to the session describe it, the `model` of `create_session` for a child session, and what the system prompt's environment section says about the current model and the model families. A runner that cannot take a model (no `model` option) runs on its default: find out what that is (step 5) and say so.
+2. **Order them by capability and cost from what the harness or official docs state in this run** (the system prompt's environment section, the tools' own descriptions, documentation the session can read). Training memory is not a source: models change faster than it does. Note the source of the ordering.
+3. **Resolve the tiers against that list.** "Strongest" is the most capable model on the list of the runner that launches the agent; "lighter" is a less capable, cheaper one on the same list. When the list has a single model, both tiers are that model: say so. The session's own model is one entry of the list, with no rank of its own.
+4. **When the list or the ordering cannot be determined, ask the human**, showing what was found and where. Do not fall back on the session's model: that fallback is the assumption this step exists to remove.
 
-- each agent with the **model it will actually run on** and its effort, saying when it inherits the session's ("<model> · high, inherited from this session"). The conversation names the model; the ban on model names (section 9) covers files, the hub and GitHub;
+5. **Name the approved model in the call.** An agent whose call names no model runs on the runner's effective default, and that is not necessarily the session's model: the runner's documented precedence can put a setting or override (a subagent-model environment variable, an agent definition's own model) ahead of the session. So the call names the approved model, in the most exact form the runner accepts. Omit it only when the runner's effective default is known to be the approved model, checked against the runner's documented precedence and the overrides set in this run. A named model is not a guarantee either: a model allowlist can block it and run the agent on a substitute, and a forced subagent-model setting can override every agent's choice. So, named or omitted, the coordinator checks the restrictions in effect for this run (allowlists, forced settings, the runner's documented substitution rules) and resolves the **effective** model each agent will run on. That effective model is what the proposal and the question show. When it cannot be determined, or it differs from the approved one, say so before launch, as a flag (below).
+
+**The proposal shows the choice** per lens and per skeptic, next to the agent estimate, and for execution also per design angle, judge and fixer. Above it, one line with the available models in capability order and the source of that order, marking the session's ("available: A > B > C, from <source>; this session runs on B").
+
+**Then the human confirms it, as its own question**, before any agent starts. A tier label hides the cost and the gap: "strongest" read as "the session's model" once let every judgment agent run on it while a more capable model was available, and nobody saw it until the human asked. The question shows:
+
+- the available models, in order, with the source of the order;
+- each agent with the **effective model it will run on** (after allowlists, forced settings and defaults; step 5) and its effort, saying when the call names no model and why that default is known ("<model> · high, runner default, checked"). The conversation names the model; the ban on model names (section 9) covers files, the hub and GitHub;
 - a count per model and effort ("9 of 9 agents on <model> · high");
-- presets, so a change takes one answer: **as proposed**; **skeptics and fixer on the lighter tier**; **every agent on the lighter tier, effort unchanged**; **edit per agent**.
+- **flags**, on any choice it reaches, whether from the proposal, a preset or an edit: a judgment agent on a model below the strongest available ("below available"), a skeptic on a model less capable than the lens it challenges ("skeptic below its lens"), and an agent whose effective model differs from the approved one or could not be confirmed, whether the call names a model or not ("model unconfirmed"). A flag does not block; the human decides with it in view;
+- presets, so a change takes one answer: **as proposed**; **skeptics and fixer on the lighter tier**; **every agent on the lighter tier, effort unchanged**; **edit per agent**. "As proposed" means the tiers as resolved above, so it cannot hide a weaker-than-available choice without a flag next to it.
 
 Ask it with `AskUserQuestion` when the session has it. The answer is a decision (section 5). The human's edit wins.
 

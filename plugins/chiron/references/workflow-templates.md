@@ -6,7 +6,7 @@ Write each script once per run to the scratchpad, launch it with `Workflow({scri
 
 Every agent prompt starts with `args.brief` (which carries the cage). Agents inherit the repo's `CLAUDE.md`; do not paste it.
 
-Every agent runs on the tier and effort the human confirmed in the proposal ([principles.md](principles.md) section 13). Each one travels in `args` as a `run` object, `{ model, effort }`, and reaches the `agent()` call through `opts(run)`. `agent()` takes both: `model` (a model the runner accepts) and `effort` (`low`, `medium`, `high`, `xhigh` or `max`). The coordinator fills `model` from the tier when it builds `args`, and leaves it out when the tier is the session's own model, so the agent inherits it. `args` live in the session, not in the repo or the hub; the hub records the tier.
+Every agent runs on the tier and effort the human confirmed in the proposal ([principles.md](principles.md) section 13). Each one travels in `args` as a `run` object, `{ model, effort }`, and reaches the `agent()` call through `opts(run)`. `agent()` takes both: `model` (a model the runner accepts) and `effort` (`low`, `medium`, `high`, `xhigh` or `max`). The coordinator fills `model` from the tier as resolved against the models `agent()` accepts in this run (section 13 lists where to look and what to do when the ordering is unknown), and always fills it: an `agent()` without `model` runs on the runner's effective default, which a setting or override can make differ from the session's model. Leave it out only when that default is known to be the approved model (section 13, step 5). Naming it is not enough on its own: an allowlist or a forced subagent-model setting can still run the agent on another model, so the coordinator checks those before launch and flags what it cannot confirm. `args` live in the session, not in the repo or the hub; the hub records the tier.
 
 ## Shared schemas
 
@@ -50,7 +50,8 @@ const VERDICTS = {
   },
   required: ['verdicts', 'needs_human'],
 }
-// run = { model, effort }; a missing field inherits the session's
+// run = { model, effort }; a missing field falls to the runner's effective default,
+// which may not be the session's model. Fill model (principles section 13, step 5).
 const opts = (run) => ({ ...(run?.model && { model: run.model }), ...(run?.effort && { effort: run.effort }) })
 ```
 

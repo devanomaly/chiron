@@ -37,6 +37,7 @@ Chiron is a toy model, built to be evolved. It starts small on purpose. It makes
 | A recorded result that disagrees with the run (`AGENT-DIVERGES`) | Product forks always go to you |
 | Approved claims pinned by digest; a time budget; a `setup` that fails or exits early, or a failed cleanup, is an `ERROR` | Reporting lenses or skeptics that returned nothing as incomplete coverage |
 | A `--only` subset never passes as a verification (exit 3, `PARTIAL-MATCH`) | The leak check before anything leaves the session |
+| | Model tiers resolved against the models the harness offers, never assumed from the session's; ask you when the order is unknown; flag an agent whose effective model cannot be confirmed |
 
 The five moves that build your model are all in the right column: they depend on the model following the instructions, and on you reading what it hands you. The left column only checks the evidence those moves rest on. The workflow templates return which agents produced nothing, but acting on that is still the coordinator's job.
 
@@ -120,6 +121,7 @@ The manifest format is in the header of `verify_claims.py`. The claim types are 
 - Every command runs with `pipefail` on. A `|` that `pipefail` may not reach (quoted, escaped, after a heredoc, or in a command that may turn `pipefail` off) makes the command `VACUOUS`: `grep -E 'a|b'` is rejected (write `grep -e a -e b`). The check follows quotes but does not fully parse the shell; where it cannot follow, it says `VACUOUS`. Only a command's last statement decides its status, so `pytest; x=1` passes, and no check catches that.
 - A `setup` must run to its end with status 0, or the claim is an `ERROR`. Bash runs on past a failure on the left of `&&` or `||` (or in a condition) that is not setup's last statement, so that failure is not seen; and a final `[ -f .env ] && . .env` is an `ERROR` when the file is missing (write it as an `if`). A `setup` that installs its own `ERR` trap replaces Chiron's. The command's status is read from the subshell it runs in, so an `exit` or an EXIT trap in `setup` cannot change it, but `setup` is trusted code: it can still redefine what a command calls.
 - On Windows, each command runs inside a job object so a timeout kills everything it started; a command that cannot be placed in one is not run. Nothing about Windows is covered by CI. Only WSL's launcher in System32 is refused as a `bash`; other WSL launchers were not tested.
+- Model tiers are prescribed, not checked. Chiron orders the available models from what the harness or its docs state in the run; it cannot verify that order, and when nothing states it, the coordinator has to ask you. It also cannot see which model an agent actually ran on: an allowlist or a forced setting can substitute one, and the coordinator can only check those settings before launch and flag what it cannot confirm. A coordinator that skips either check is caught only by you reading the model-and-effort question.
 
 ## Chiron and Omama
 
